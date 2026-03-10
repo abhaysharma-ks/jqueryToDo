@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+
+body{
+    font-family: Arial, sans-serif;
+    background:#f4f6f8;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    height:100vh;
+}
+
+.container{
+    background:white;
+    padding:25px;
+    width:350px;
+    border-radius:10px;
+    box-shadow:0 5px 15px rgba(0,0,0,0.1);
+}
+
+h1{
+    text-align:center;
+    margin-bottom:20px;
+}
+
+.input-group{
+    display:flex;
+    gap:10px;
+}
+
+#taskInput{
+    flex:1;
+    padding:10px;
+    border:1px solid #ccc;
+    border-radius:5px;
+}
+
+#addBtn{
+    padding:10px 15px;
+    border:none;
+    background:#4CAF50;
+    color:white;
+    border-radius:5px;
+    cursor:pointer;
+}
+
+#addBtn:hover{
+    background:#43a047;
+}
+
+ul{
+    list-style:none;
+    padding:0;
+    margin-top:20px;
+}
+
+li{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    padding:10px;
+    background:#f9f9f9;
+    margin-bottom:8px;
+    border-radius:5px;
+}
+
+.delete{
+    background:#e74c3c;
+    color:white;
+    border:none;
+    padding:5px 10px;
+    border-radius:4px;
+    cursor:pointer;
+}
+
+.delete:hover{
+    background:#c0392b;
+}
+
+</style>
+<script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+</head>
+<body>
+    <div class="container">
+
+<h1>Todo List</h1>
+
+<div class="input-group">
+<input type="text" id="taskInput" placeholder="Enter a task">
+<button id="addBtn">Add</button>
+</div>
+
+<ul id="taskList"></ul>
+
+</div>
+<script>
+$(document).ready(function(){
+
+const tasks = JSON.parse(localStorage.getItem("tasks")) || []
+
+function renderTask(){
+
+    $("#taskList").empty()
+
+    tasks.forEach((task,index)=>{
+
+        $("#taskList").append(`
+        <li>
+            ${task}
+            <button class="delete" data-index="${index}">Delete</button>
+        </li>
+        `)
+
+    })
+
+}
+
+$("#addBtn").click(function(){
+
+    const task = $("#taskInput").val().trim()
+
+    if(task === "") return
+
+    tasks.push(task)
+
+    localStorage.setItem("tasks", JSON.stringify(tasks))
+
+    $("#taskInput").val("")
+
+    renderTask()
+
+})
+
+$("#taskList").on("click","button",function(){
+
+    const index = $(this).data("index")
+
+    tasks.splice(index,1)
+
+    localStorage.setItem("tasks", JSON.stringify(tasks))
+
+    renderTask()
+
+})
+
+renderTask()
+
+})
+</script>
+</body>
+
+</html>
